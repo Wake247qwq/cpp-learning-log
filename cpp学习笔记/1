@@ -1,0 +1,42 @@
+这两行是**预处理指令**，作用是在真正编译之前，把标准库里的两个“头文件”内容引入到你的代码里。可以理解成：要用别人写好的现成工具，得先声明一声。
+
+`#include` 开头的行都由预处理器处理，发生在编译之前，它不是 C++ 语句，所以**末尾不写分号**。尖括号 `< >` 表示这个文件在编译器的标准库目录里找；如果是你自己写的头文件，就用双引号 `#include "myfile.h"`。
+
+两个头文件分别对应两类完全不同的工具：
+
+**`<iomanip>` — 输入输出的格式控制**
+
+名字是 **i**nput/**o**utput **manip**ulators（输入输出操纵器）的缩写。它提供的都是“改变 `cout`/`cin` 行为”的东西，比如 `setw()`（字段宽度）、`setprecision()`（小数位数）、`fixed`（定点格式）、`setfill()`（填充字符）、`left`/`right`（对齐方向）。你前面那几道题里的：
+
+```cpp
+std::cout << std::fixed << std::setprecision(3);
+std::cout << std::setw(10) << x;
+```
+
+`fixed`、`setprecision`、`setw` 三个全都来自 `<iomanip>`。
+
+**`<cmath>` — 数学函数库**
+
+名字是 **c** + **math**，表示“C 语言风格的数学库”。里面是各种数学函数，比如 `sin`、`cos`、`tan`、`sqrt`（开方）、`pow`（乘方）、`fabs`（绝对值）、`floor`/`ceil`（向下/向上取整）、`atan2`，以及 `M_PI` 这类常数。你前面用到的：
+
+```cpp
+double theta = thetaDeg * PI / 180.0;
+double xp = tx * std::cos(theta) + ty * std::sin(theta);
+sec = std::floor(sec * 1000.0 + 0.5) / 1000.0;
+```
+
+`cos`、`sin`、`floor` 都来自 `<cmath>`。
+
+两者的性质也不一样：`<cmath>` 里装的是**函数**，你调用它、它算出一个结果返回给你；`<iomanip>` 里装的是**操纵器**，它不返回数值，而是改变后面 `cout` 的显示方式。
+
+还有一点容易踩坑：这两个头文件都**不提供** `cout` 和 `cin`，那两个来自 `<iostream>`。所以三个常常一起出现：
+
+```cpp
+#include <iostream>   // cin / cout
+#include <iomanip>    // setw / setprecision / fixed
+#include <cmath>      // sin / cos / floor
+```
+
+如果忘了加会怎样？编译时报错，提示 `setprecision` 或 `cos` 没有声明（`error: 'setprecision' was not declared`）。头文件只是“声明清单”，告诉编译器这些工具长什么样、怎么调用；真正的实现代码已经在标准库里，链接阶段自动接上，你不需要做什么。
+
+另外一个小细节：C++ 里应该写 `<cmath>` 而不是老的 `<math.h>`。前者会把函数放进 `std` 命名空间，所以调用时写 `std::cos`；如果你在文件开头写了 `using namespace std;`，就可以直接写 `cos`、`setw` 了——这也正是很多教材上的写法。

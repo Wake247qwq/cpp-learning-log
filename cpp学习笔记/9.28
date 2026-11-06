@@ -1,0 +1,57 @@
+8：标识符的限制规则
+硬性规则
+    1内容限定 字母，数字，下划线及其组合，且数字不可开头
+    2大小写敏感 int不等于INT
+    3不可使用关键字int
+
+9数据类型-整型
+    short 2byte
+    int 4byte
+    long 4(windows)
+    long long 8byte
+
+10无符号和有符号数字
+    无：仅允许正数存在
+    有：可以允许负数存在
+    [signed] int 有符号 可正可负 //[]内可写可不写
+    unsigned int 无符号 >0
+    无符号快捷写法
+    u_short num = 100;//=unsigned short
+
+11数据类型-实型
+    类型        有效位数（参考）        字节数             说明
+    float       6-7                   4byte          单精度浮点数 
+    double      15-16                 8byte          双精度浮点数
+    long double 18-19                 16byte       多（长）精度浮点数
+
+    //实型无signed和unsigned之分
+
+12c++常量类型的确定
+    整数    int>unsigned int>long>unsigned long>long long>unsigned long long
+    小数    double>long double 
+    U  L  UL  ULL  F  D 
+    10L;    //指定为long整型
+    123UL;  //指定为unsigned long整型
+
+13数据类型-char类型
+    [signed] char  1byte   -128-127  ASCII表
+    unsigned char  1byte   0-225     ASCII表
+    char 本质是数字 
+
+14转义字符
+    ASCII 非打印控制字符：无法打印出具体形态，可以用于表示各种控制功能，如换行，制表等
+          打印字符  
+          如果使用非打印字符的功能，可以使用；转移字符的形式
+          \n 换行
+          \t 水平制表符
+          \\
+          \'
+          \"
+    
+15数据类型之字符串
+    C语言风格字符串（了解）
+    char a[] = "itheima";//字符数组形式
+    char *b = "itcast";//指针形式
+
+    C++风格字符串
+    string c = "c++"
