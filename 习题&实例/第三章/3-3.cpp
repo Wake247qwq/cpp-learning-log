@@ -10,7 +10,7 @@ struct GNSSBase
 
 int main()
 {
-	unique_ptr <GNSSBase> gnssPtr = make_unique<GNSSBase>();
+	auto gnssPtr = make_unique<GNSSBase>();
 
 	gnssPtr->lon = 116.40;
 	gnssPtr->lat = 39.90;
